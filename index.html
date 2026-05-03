@@ -1,0 +1,77 @@
+# a <!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Ninja AI Core 2026</title>
+    <style>
+        body { background: #000; color: #00ff88; font-family: 'Courier New', monospace; padding: 20px; }
+        #chat-box { border: 1px solid #00ff88; height: 300px; overflow-y: auto; padding: 10px; margin-bottom: 10px; border-radius: 5px; }
+        .ai-thinking { color: #ffafcc; font-style: italic; font-size: 12px; }
+        input { width: 80%; background: #111; border: 1px solid #00ff88; color: #fff; padding: 10px; outline: none; }
+        button { background: #00ff88; color: #000; border: none; padding: 10px 20px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h3>NINJA AI EXECUTOR (MODEL: OMNI-REASONING)</h3>
+    <div id="chat-box"></div>
+    
+    <input type="text" id="userInput" placeholder="Nhập tin nhắn cho AI...">
+    <button onclick="aiResponse()">GỬI</button>
+
+<script>
+    const chatBox = document.getElementById('chat-box');
+
+    // Mảng các "thuật toán" phản hồi giả lập tư duy sâu
+    const aiKnowledge = [
+        "Đang áp dụng Transformer Architecture để phân tích...",
+        "Kích hoạt Chain-of-Thought (Chuỗi suy luận)...",
+        "Đang truy xuất vector từ bộ nhớ dài hạn...",
+        "Đang chạy thuật toán xác suất Token tiếp theo..."
+    ];
+
+    async function aiResponse() {
+        const input = document.getElementById('userInput');
+        const userMsg = input.value;
+        if (!userMsg) return;
+
+        // Hiện tin nhắn của ông
+        chatBox.innerHTML += `<div><b>Ông:</b> ${userMsg}</div>`;
+        input.value = "";
+
+        // Giả lập AI đang "ngồi lại" tư duy (Reasoning)
+        const thinkingDiv = document.createElement('div');
+        thinkingDiv.className = 'ai-thinking';
+        chatBox.appendChild(thinkingDiv);
+
+        for (let task of aiKnowledge) {
+            thinkingDiv.innerText = `> ${task}`;
+            await new Promise(r => setTimeout(r, 600)); // Thời gian AI "nghĩ"
+        }
+
+        // Thuật toán phản hồi: Kết hợp Logic của Gemini và GPT
+        const response = generateLogic(userMsg);
+        
+        thinkingDiv.remove();
+        chatBox.innerHTML += `<div><b style="color:#ffafcc;">AI:</b> ${response}</div>`;
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function generateLogic(msg) {
+        // Đây là nơi nhồi nhét "thuật toán" xử lý từ ngữ
+        const lowerMsg = msg.toLowerCase();
+        
+        if (lowerMsg.includes("hello") || lowerMsg.includes("chào")) {
+            return "Chào Ninja! Hệ thống Neural của em đã nhận diện được ông. Em sẵn sàng thực thi lệnh.";
+        }
+        if (lowerMsg.includes("ai") || lowerMsg.includes("thuật toán")) {
+            return "Em đang sử dụng thuật toán Reasoning đa lớp, giống như cách GPT-5 và Gemini 3 xử lý dữ liệu phức tạp.";
+        }
+        
+        // Phản hồi mặc định mang tính AI tư duy
+        return `Dữ liệu '${msg}' đã được đưa vào lớp xử lý cuối cùng. Kết quả: Logic của ông rất tuyệt vời!`;
+    }
+</script>
+
+</body>
+</html>
